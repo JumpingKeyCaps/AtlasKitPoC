@@ -1,4 +1,4 @@
-# AtlasKitPoC
+# Atlas Kit (PoC)
 
 [![Status](https://img.shields.io/badge/status-PoC-orange)](#)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
@@ -84,6 +84,10 @@ AtlasKitPoC/
 
 ## Pipeline Python (`tools/atlas_packer`)
 
+<p align="center">
+ <img src="app/demo/atlasdeco.png" alt="source screenshot" width="800" />
+</p>
+
 ### Ce que fait l'outil
 
 * Lecture de planches sources (PNG) avec découpage paramétrable (conçu pour évoluer vers des grilles / dimensions variables).
@@ -101,6 +105,13 @@ AtlasKitPoC/
 3. Copier `atlas.png` et `atlas.json` dans `app/src/main/assets/`.
 
 ---
+
+
+<p align="center">
+ <img src="app/demo/grany_preview.png" alt="source screenshot" width="800" />
+</p>
+
+
 
 ## Format du manifeste (`atlas.json`)
 
