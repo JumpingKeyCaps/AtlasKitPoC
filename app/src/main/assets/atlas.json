@@ -1,118 +1,123 @@
 {
   "width": 2048,
-  "height": 764,
+  "height": 2048,
+  "grid": {
+    "cols": 4,
+    "rows": 4,
+    "trimmed": false
+  },
   "frames": {
-    "Kiera Expression Sprite Sheet_00": {
+    "kiera_notrim_00": {
       "index": 0,
-      "x": 324,
+      "x": 0,
       "y": 0,
-      "w": 317,
-      "h": 252
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_01": {
+    "kiera_notrim_01": {
       "index": 1,
-      "x": 645,
+      "x": 388,
       "y": 0,
-      "w": 317,
-      "h": 251
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_02": {
+    "kiera_notrim_02": {
       "index": 2,
-      "x": 966,
+      "x": 776,
       "y": 0,
-      "w": 317,
-      "h": 251
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_03": {
+    "kiera_notrim_03": {
       "index": 3,
-      "x": 1287,
+      "x": 1164,
       "y": 0,
-      "w": 316,
-      "h": 251
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_04": {
+    "kiera_notrim_04": {
       "index": 4,
-      "x": 638,
-      "y": 512,
-      "w": 317,
-      "h": 247
+      "x": 1552,
+      "y": 0,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_05": {
+    "kiera_notrim_05": {
       "index": 5,
-      "x": 963,
-      "y": 257,
-      "w": 316,
-      "h": 248
+      "x": 0,
+      "y": 260,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_06": {
+    "kiera_notrim_06": {
       "index": 6,
-      "x": 643,
-      "y": 257,
-      "w": 316,
-      "h": 250
+      "x": 388,
+      "y": 260,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_07": {
+    "kiera_notrim_07": {
       "index": 7,
-      "x": 959,
-      "y": 512,
-      "w": 316,
-      "h": 247
+      "x": 776,
+      "y": 260,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_08": {
+    "kiera_notrim_08": {
       "index": 8,
-      "x": 1607,
-      "y": 0,
-      "w": 316,
-      "h": 251
+      "x": 1164,
+      "y": 260,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_09": {
+    "kiera_notrim_09": {
       "index": 9,
-      "x": 0,
-      "y": 257,
-      "w": 316,
-      "h": 251
+      "x": 1552,
+      "y": 260,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_10": {
+    "kiera_notrim_10": {
       "index": 10,
-      "x": 320,
-      "y": 257,
-      "w": 319,
-      "h": 251
+      "x": 0,
+      "y": 520,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_11": {
+    "kiera_notrim_11": {
       "index": 11,
-      "x": 1283,
-      "y": 257,
-      "w": 318,
-      "h": 248
+      "x": 388,
+      "y": 520,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_12": {
+    "kiera_notrim_12": {
       "index": 12,
-      "x": 1605,
-      "y": 257,
-      "w": 317,
-      "h": 248
+      "x": 776,
+      "y": 520,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_13": {
+    "kiera_notrim_13": {
       "index": 13,
-      "x": 0,
-      "y": 512,
-      "w": 316,
-      "h": 248
+      "x": 1164,
+      "y": 520,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_14": {
+    "kiera_notrim_14": {
       "index": 14,
-      "x": 0,
-      "y": 0,
-      "w": 320,
-      "h": 253
+      "x": 1552,
+      "y": 520,
+      "w": 384,
+      "h": 256
     },
-    "Kiera Expression Sprite Sheet_15": {
+    "kiera_notrim_15": {
       "index": 15,
-      "x": 320,
-      "y": 512,
-      "w": 314,
-      "h": 248
+      "x": 0,
+      "y": 780,
+      "w": 384,
+      "h": 256
     }
   }
 }
