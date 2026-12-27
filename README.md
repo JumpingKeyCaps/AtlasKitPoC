@@ -6,59 +6,50 @@
 [![Sprite Sheet](https://img.shields.io/badge/tag-sprite%20sheet-E91E63)](#)
 [![JSON Manifest](https://img.shields.io/badge/format-atlas.json-6D4C41)](#)
 [![2D Pipeline](https://img.shields.io/badge/pipeline-2D%20assets-5E35B1)](#)
-[![Graphics](https://img.shields.io/badge/graphisme-2D%20sprites-E91E63)](#)
+[![Graphics](https://img.shields.io/badge/graphics-2D%20sprites-E91E63)](#)
 
+An Android Proof of Concept (Kotlin / Jetpack Compose) combined with a Python asset preparation tool, designed to validate a complete **sprite sheets → extraction/cleanup → texture atlas → real-time rendering** pipeline.
 
-Proof of Concept Android (Kotlin / Jetpack Compose) et outil Python de préparation d'assets pour valider un pipeline complet de **sprite sheets -> découpe/nettoyage -> texture atlas -> rendu temps réel**.
-
-Le dépôt regroupe à la fois la partie outillage (dans un dossier/package Python dédié à la racine ou au module) et la partie intégration Android, afin de garder un workflow reproductible sans aller-retour manuel lourd dans un éditeur graphique.
+The repository includes both the asset preparation tooling (in a dedicated Python package) and the Android integration, keeping the workflow reproducible while reducing the need for repetitive manual operations in a graphics editor.
 
 ---
-
-
-
 
 | Primary study Atlas render | Live Atlas render #1 | Live Atlas render #2 | Live Atlas render #3 |
 |:---:|:---:|:---:|:---:|
 | ![P1](app/demo/try1.gif) | ![P2](app/demo/try2.gif) | ![P3](app/demo/try3.gif) | ![P4](app/demo/try4.gif) |
 
+---
+
+## Approach and Context
+
+Working with multi-expression source images (e.g. generated or illustrated portrait sheets on solid-color or chroma-key backgrounds) quickly introduces two production challenges:
+
+1. **Cleanup and extraction**: solid backgrounds, especially saturated green, can leave color spill and fringes around anti-aliased edges. Manual extraction also becomes increasingly cumbersome when dealing with multiple characters or animation states.
+2. **Graphics overhead**: loading and binding 16 or 32 separate textures increases texture management overhead, can fragment GPU memory usage, and complicates resource sharing between components (UI, dialogues, shaders).
+
+The approach adopted here is to **centralize offline asset preparation** (extraction, edge color correction, *trim*, edge *bleed*, constrained packing), delivering only a lightweight pair of resources to the Android application: **`atlas.png` + `atlas.json`**.
 
 ---
 
+## Benefits of the Atlas Approach
 
-
-
-## Démarche et contexte
-
-Partir d'images sources multi-expressions (ex. planches de portraits générées ou illustrées sur fond uni/chroma-key) pose vite deux problèmes en production :
-
-1. **Nettoyage et découpe** : les fonds pleins (notamment le vert saturé) laissent du *spill* / des liserés sur les contours anti-aliasés, et les découpes à la main deviennent vite ingérables dès qu'on empile plusieurs personnages ou états.
-2. **Coût graphique** : charger et binder 16 ou 32 textures séparées multiplie les appels de dessin, fragmente la mémoire GPU et complique le partage entre composants (UI, dialogues, shaders).
-
-L'approche retenue ici consiste à **centraliser la préparation hors-ligne** (découpe, neutralisation des franges, *trim*, *bleed* en bordure, packing contraint) pour ne livrer à l'application Android qu'un couple léger : **`atlas.png` + `atlas.json`**.
+* **Fewer texture switches**: a single resident texture for a batch of expressions or sprites, providing better conditions for batching and fast transitions.
+* **Filtering artifact prevention**: padding and edge extension (*bleed*) help prevent neighboring pixel leakage during texture sampling (`DrawScope`, `Canvas`, `RuntimeShader` / AGSL).
+* **Renderer / source decoupling**: Android code no longer depends on the original sprite sheet geometry (fixed grid or otherwise), relying exclusively on coordinates defined in the JSON manifest.
+* **Pipeline scalability**: the Python tool is designed to evolve towards variable-sized assets and flexible source layouts, with potential support for multi-sheet batches while maintaining a stable output contract.
 
 ---
 
-## Intérêt de l'approche par atlas
-
-* **Moins de texture swaps / draw calls** : une seule texture résidente en mémoire pour un lot d'expressions ou de sprites, plus saine pour le *batching* et les transitions rapides.
-* **Prévention des artefacts de filtrage** : le *padding* et l'extension des bords (*bleed*) limitent les fuites de pixels voisins lors du *sampling* (`DrawScope`, `Canvas`, `RuntimeShader` / AGSL).
-* **Découplage moteur / source** : le code Android ne dépend plus de la géométrie brute de la planche d'origine (grille fixe ou non), uniquement des coordonnées déclarées dans le manifeste JSON.
-* **Évolutivité du pipeline** : l'outil Python est pensé pour évoluer vers des grilles ou sources de **taille / disposition variables** (et à terme des lots multi-planches), tout en gardant un contrat de sortie stable.
-
----
-
-## Structure prévue du dépôt
+## Planned Repository Structure
 
 ```text
 AtlasKitPoC/
 ├── app/
-│   ├── PythonPackerTool/          # Package Python (découpe, despell, packing, manifeste)
+│   ├── PythonPackerTool/          # Python package (extraction, despill, packing, manifest)
 │   │   ├── atlas_packer.py
 │   │   ├── pack_trim.bat
 │   │   └── pack_notrim.bat
-│   │  
-│   │   
+│   │
 │   └── src/main/
 │       ├── assets/
 │       │   ├── atlas.png
@@ -84,38 +75,35 @@ AtlasKitPoC/
 
 ---
 
-## Pipeline Python (PythonPackerTool/`)
+## Python Pipeline (`PythonPackerTool/`)
 
 <p align="center">
- <img src="app/demo/atlasdeco.png" alt="source screenshot" width="800" />
+  <img src="app/demo/atlasdeco.png" alt="Atlas preparation pipeline" width="800" />
 </p>
 
-### Ce que fait l'outil
+### What the Tool Does
 
-* Lecture de planches sources (PNG) avec découpage paramétrable (conçu pour évoluer vers des grilles / dimensions variables).
-* Suppression du fond clé connecté aux bords (pour préserver les zones fermées/internes) et réduction du *spill* chromatique sur la frange.
-* *Trim* des bounding boxes utiles, *bleed* dans la marge et packing borné (objectif de largeur maîtrisée, ex. `2048 px`, compatible matériel mobile).
-* Génération de :
-  * `atlas.png` (alpha conservé)
-  * `atlas.json` (dimensions globales + rectangles par frame)
-  * aperçus de contrôle si activés
+* Reads PNG source sheets with configurable extraction parameters (designed to support variable grids and dimensions).
+* Removes edge-connected key-color backgrounds (preserving enclosed and internal regions) and reduces chromatic spill along sprite edges.
+* Trims bounding boxes to their useful content, applies edge *bleed* within the padding area, and performs constrained packing (targeting a controlled atlas width, e.g. `2048 px`, suitable for mobile hardware).
+* Generates:
+  * `atlas.png` (with alpha transparency preserved)
+  * `atlas.json` (global dimensions + per-frame rectangles)
+  * Optional inspection previews.
 
-### Utilisation
+### Usage
 
-1. Placer le(s) PNG source(s) ou glisser-déposer sur `pack_notrim.bat` ou `pack_trim.bat` (ou invoquer `atlas_packer.py` en CLI).
-2. Vérifier les sorties générées dans `out/` (`atlas.png`, `atlas.json`, éventuelles planches de contrôle, le dossier `out/` sera auto-gen si il n'existe pas!).
-3. Copier `atlas.png` et `atlas.json` dans `app/src/main/assets/`.
+1. Place PNG source files in the input location or drag and drop them onto `pack_notrim.bat` or `pack_trim.bat` (or invoke `atlas_packer.py` through the CLI).
+2. Check the generated output in `out/` (`atlas.png`, `atlas.json`, and optional inspection sheets). The `out/` directory is automatically created if it does not exist.
+3. Copy `atlas.png` and `atlas.json` into `app/src/main/assets/`.
 
 ---
 
-
 <p align="center">
- <img src="app/demo/grany_preview.png" alt="source screenshot" width="800" />
+  <img src="app/demo/grany_preview.png" alt="Atlas rendering preview" width="800" />
 </p>
 
-
-
-## Format du manifeste (`atlas.json`)
+## Manifest Format (`atlas.json`)
 
 ```json
 {
@@ -133,23 +121,21 @@ AtlasKitPoC/
 }
 ```
 
-* `width` / `height` : dimensions de la texture atlas.
-* `frames.<nom>` : rectangle source (`x`, `y`, `w`, `h`) et `index` de référence pour l'adressage côté Kotlin/Compose.
+* `width` / `height`: atlas texture dimensions.
+* `frames.<name>`: source rectangle (`x`, `y`, `w`, `h`) and reference `index` used for addressing frames on the Kotlin/Compose side.
 
 ---
 
-## Intégration Android (PoC)
+## Android Integration (PoC)
 
-* **Chargement** : décodage d'`atlas.png` en `ImageBitmap` (alpha conservé) et parsing d'`atlas.json` depuis `assets/`.
-* **Rendu** : ciblage d'une frame via `DrawScope.drawImage` (`srcOffset`, `srcSize`, `dstOffset`, `dstSize`) avec choix du `FilterQuality`.
+* **Loading**: decodes `atlas.png` into an `ImageBitmap` (preserving alpha transparency) and parses `atlas.json` from `assets/`.
+* **Rendering**: targets individual frames through `DrawScope.drawImage` (`srcOffset`, `srcSize`, `dstOffset`, `dstSize`), with configurable `FilterQuality`.
 
 ---
 
-## Points de vigilance / TODO
+## Considerations / TODO
 
-* **Grilles & tailles variables** : adapter la détection/découpe pour accepter des planches non uniformes ou des formats mixtes.
-* **Tenue des bords** : tester le rendu réel sur fond sombre, en zoom et avec post-traitement / shaders (bloom, alpha prémultiplié).
-
-
+* **Variable grids and dimensions**: adapt detection and extraction to support non-uniform sprite sheets and mixed formats.
+* **Edge quality**: test actual rendering against dark backgrounds, at different zoom levels, and with post-processing / shaders (bloom, premultiplied alpha).
 
 ---
