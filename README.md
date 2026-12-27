@@ -15,6 +15,19 @@ Le dépôt regroupe à la fois la partie outillage (dans un dossier/package Pyth
 
 ---
 
+
+
+
+| Primary study Atlas render | Live Atlas render #1 | Live Atlas render #2 | Live Atlas render #3 |
+|:---:|:---:|:---:|:---:|
+| ![P1](demo/try1.gif) | ![P2](demo/try2.gif) | ![P3](demo/try3.gif) | ![P4](demo/try4.gif) |
+
+
+---
+
+
+
+
 ## Démarche et contexte
 
 Partir d'images sources multi-expressions (ex. planches de portraits générées ou illustrées sur fond uni/chroma-key) pose vite deux problèmes en production :
