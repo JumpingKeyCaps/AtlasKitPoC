@@ -84,7 +84,7 @@ AtlasKitPoC/
 
 ---
 
-## Pipeline Python (`tools/atlas_packer`)
+## Pipeline Python (PythonPackerTool/`)
 
 <p align="center">
  <img src="app/demo/atlasdeco.png" alt="source screenshot" width="800" />
@@ -102,8 +102,8 @@ AtlasKitPoC/
 
 ### Utilisation
 
-1. Placer le(s) PNG source(s) ou glisser-déposer sur `lancer.bat` (ou invoquer `make_atlas.py` en CLI).
-2. Vérifier les sorties générées dans `out/` (`atlas.png`, `atlas.json`, éventuelles planches de contrôle).
+1. Placer le(s) PNG source(s) ou glisser-déposer sur `pack_notrim.bat` ou `pack_trim.bat` (ou invoquer `atlas_packer.py` en CLI).
+2. Vérifier les sorties générées dans `out/` (`atlas.png`, `atlas.json`, éventuelles planches de contrôle, le dossier `out/` sera auto-gen si il n'existe pas!).
 3. Copier `atlas.png` et `atlas.json` dans `app/src/main/assets/`.
 
 ---
