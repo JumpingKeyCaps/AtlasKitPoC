@@ -40,7 +40,7 @@ L'approche retenue ici consiste à **centraliser la préparation hors-ligne** (d
 ```text
 AtlasKitPoC/
 ├── tools/
-│   └── atlas_packer/          # Package Python (découpe, despell, packing, manifeste)
+│   └── atlas_packer/                    # Package Python (découpe, despell, packing, manifeste)
 │       ├── make_atlas.py
 │       └── lancer.bat
 ├── app/
@@ -48,10 +48,21 @@ AtlasKitPoC/
 │       ├── assets/
 │       │   ├── atlas.png
 │       │   └── atlas.json
-│       └── java/com/lebaillyapp/atlaskit/poc/
-│           ├── AtlasModels.kt
-│           ├── AtlasLoader.kt
-│           └── AtlasCanvas.kt
+│       └── java/com/lebaillyapp/atlaskitpoc/
+│           ├── model/
+│           │   ├── AtlasFrame.kt
+│           │   └── AtlasManifest.kt
+│           ├── loader/
+│           │   └── AtlasLoader.kt
+│           ├── renderer/
+│           │   └── AtlasRenderer.kt
+│           ├── ui/
+│           │   ├── stage/
+│           │   │   └── AtlasStage.kt
+│           │   ├── screen/
+│           │   │   └── AtlasInspectorScreen.kt
+│           │   └── theme/
+│           └── MainActivity.kt
 ├── .gitignore
 └── README.md
 ```
