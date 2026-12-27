@@ -20,7 +20,7 @@ Le dépôt regroupe à la fois la partie outillage (dans un dossier/package Pyth
 
 | Primary study Atlas render | Live Atlas render #1 | Live Atlas render #2 | Live Atlas render #3 |
 |:---:|:---:|:---:|:---:|
-| ![P1](demo/try1.gif) | ![P2](demo/try2.gif) | ![P3](demo/try3.gif) | ![P4](demo/try4.gif) |
+| ![P1](app/demo/try1.gif) | ![P2](app/demo/try2.gif) | ![P3](app/demo/try3.gif) | ![P4](app/demo/try4.gif) |
 
 
 ---
