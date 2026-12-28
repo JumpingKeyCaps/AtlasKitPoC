@@ -34,7 +34,7 @@ The approach adopted here is to **centralize offline asset preparation** (extrac
 ## Benefits of the Atlas Approach
 
 * **Fewer texture switches**: a single resident texture for a batch of expressions or sprites, providing better conditions for batching and fast transitions.
-* **Filtering artifact prevention**: padding and edge extension (*bleed*) help prevent neighboring pixel leakage during texture sampling (`DrawScope`, `Canvas`, `RuntimeShader` / AGSL).
+* **Filtering artifact prevention**: padding and edge extension (*bleed*) help prevent neighboring pixel leakage during texture sampling (`DrawScope`, `Canvas`).
 * **Renderer / source decoupling**: Android code no longer depends on the original sprite sheet geometry (fixed grid or otherwise), relying exclusively on coordinates defined in the JSON manifest.
 * **Pipeline scalability**: the Python tool is designed to evolve towards variable-sized assets and flexible source layouts, with potential support for multi-sheet batches while maintaining a stable output contract.
 
